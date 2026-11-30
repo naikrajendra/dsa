@@ -17,9 +17,9 @@ public class RateLimiter {
 
     public boolean allowRequest(String clientId) {
         // Fetch existing limiter or create a new one atomically if it doesn't exist
-        TokenBucket bucket = clientLimiters.computeIfAbsent(clientId, 
-            id -> new TokenBucket(maxTokensPerClient, refillIntervalMs));
-        
+        TokenBucket bucket = clientLimiters.computeIfAbsent(clientId,
+                id -> new TokenBucket(maxTokensPerClient, refillIntervalMs));
+
         return bucket.allowRequest();
     }
 
@@ -51,6 +51,19 @@ public class RateLimiter {
             if (now - lastRefillTimestamp >= refillIntervalMs) {
                 tokens.set(maxTokens);
                 lastRefillTimestamp = now;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        RateLimiter rateLimiter = new RateLimiter(5, 1000);
+        String clientId = "client1";
+        for (int i = 0; i < 7; i++) {
+            System.out.println(rateLimiter.allowRequest(clientId));
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
         }
     }
