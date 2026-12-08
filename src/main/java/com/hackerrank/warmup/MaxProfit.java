@@ -2,6 +2,14 @@ package com.hackerrank.warmup;
 
 import java.util.Arrays;
 
+/**
+ * Solution for the "Max Profit" problem.
+ * Given an array of stock prices, find the maximum profit by buying and selling
+ * once.
+ * 
+ * MaxProfit
+ */
+
 public class MaxProfit {
 
     // Predictable Retail Pattern: Best time to buy and sell stocks.
