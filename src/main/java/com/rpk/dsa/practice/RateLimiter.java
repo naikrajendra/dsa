@@ -61,7 +61,7 @@ public class RateLimiter {
         for (int i = 0; i < 7; i++) {
             System.out.println(rateLimiter.allowRequest(clientId));
             try {
-                Thread.sleep(200);
+                Thread.sleep(20);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
