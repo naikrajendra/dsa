@@ -6,7 +6,7 @@ A collection of classic DSA implementations in Java, built with Maven and target
 
 ```
 src/main/java/com/rpk/dsa/   # Algorithm implementations
-src/test/java/com/rpk/        # Unit tests
+src/test/java/com/rpk/dsa/    # Unit tests
 ```
 
 ## Topics Covered
